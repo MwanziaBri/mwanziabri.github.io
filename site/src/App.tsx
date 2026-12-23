@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 
 const github = 'https://github.com/MwanziaBri'
 const linkedin = 'https://linkedin.com/in/brianmwanzia'
+const contactAlias = '678216gif@mozmail.com'
 const registry = 'https://scr.istqb.org/?name=mwanzia&number=&orderBy=relevancy&orderDirection=&dateStart=&dateEnd=&expiryStart=&expiryEnd=&certificationBody=&examProvider=&certificationLevel=&country='
 const nav = [['expertise', 'What I do'], ['work', 'Work'], ['about', 'About']] as const
 const steps = [
@@ -12,10 +13,10 @@ const steps = [
   ['Report', 'findings, written up', 'Document what passed, what needs attention, and what is safe to release.'],
 ] as const
 const expertise = [
-  ['BUILD', 'Software development', 'Web apps, admin tools, and mobile experiences built around how people use them.', '</>'],
-  ['INTEGRATE', 'APIs & integrations', 'Connect services and validate the data, callbacks, and error handling between them.', '↔'],
   ['TEST', 'Quality assurance', 'Test plans, exploratory testing, and API checks that help teams understand release risks.', '✓'],
   ['AUTOMATE', 'Test automation', 'Browser regression checks in CI to catch issues before changes merge.', '↻'],
+  ['SUPPORT', 'Integration support & troubleshooting', 'At Pesapal, I delivered 80+ merchant website integrations, tested payment flows across different platforms, and worked with developers to resolve merchant issues.', '↔'],
+  ['BUILD', 'Software development', 'Web apps, admin tools, and mobile experiences built around how people use them.', '</>'],
 ] as const
 const filters = ['All projects', 'Development', 'QA & testing', 'Automation'] as const
 type Filter = typeof filters[number]
@@ -64,6 +65,40 @@ function Tags({ values }: { values: string[] }) {
 
 function Heading({ eyebrow, children, id }: { eyebrow: string; children: ReactNode; id: string }) {
   return <div className="space-y-3"><p className={label}>{eyebrow}</p><h2 id={id} className="font-display text-[1.75rem] font-bold leading-[1.1] sm:text-[2.25rem]">{children}</h2></div>
+}
+
+function ContactForm() {
+  const [draftRequested, setDraftRequested] = useState(false)
+  const field = 'mt-2 block min-h-11 w-full rounded-md border border-muted bg-canvas px-3 py-2.5 text-base text-ink focus-visible:outline-accent'
+
+  function openDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+    const body = `${message}\r\n\r\nFrom: ${name}${email ? `\r\nReply email: ${email}` : ''}`
+    setDraftRequested(true)
+    window.location.href = `mailto:${contactAlias}?subject=${encodeURIComponent('Portfolio inquiry')}&body=${encodeURIComponent(body)}`
+  }
+
+  return (
+    <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" onSubmit={openDraft} onInput={() => setDraftRequested(false)} className="mt-7 max-w-2xl space-y-5 rounded-xl border border-line bg-panel p-5 sm:p-6">
+      <div>
+        <h3 id="contact-form-title" className="font-display text-[22px] font-bold">Write me a message</h3>
+        <p id="contact-form-help" className="mt-1 text-sm leading-relaxed text-muted">This opens a draft addressed to my email alias. Send it from your email app when you’re ready.</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="min-w-0 text-sm text-ink">Name<input className={field} name="name" autoComplete="name" required maxLength={100} /></label>
+        <label className="min-w-0 text-sm text-ink">Reply email <span className="text-muted">(optional)</span><input className={field} name="email" type="email" autoComplete="email" maxLength={254} /></label>
+      </div>
+      <label className="block text-sm text-ink">Message<textarea className={`${field} resize-y`} name="message" required rows={4} maxLength={1000} /></label>
+      <button type="submit" className={`${primary} cursor-pointer`}>Open email draft <Arrow /></button>
+      <div role="status" className="text-sm leading-relaxed text-muted">
+        {draftRequested && <>Nothing has been sent yet. If your email app didn’t open, write to <a className="break-all text-accent underline" href={`mailto:${contactAlias}`}>{contactAlias}</a> or use LinkedIn below.</>}
+      </div>
+    </form>
+  )
 }
 
 function Pipeline() {
@@ -310,7 +345,8 @@ export default function App() {
             <p className={label}>04 / LET’S TALK</p>
             <h2 id="contact-title" className="mb-4 mt-3 font-display text-[1.875rem] font-bold leading-[1.1] tracking-[-.025em] sm:text-[3.125rem]">Building something new?<br className="hidden sm:block" /> Making something better?</h2>
             <p className="text-[1.125rem] text-muted">Tell me what you’re working on and where you could use a developer or a tester.</p>
-            <div className="mt-6 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={primary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[0.9375rem]`}>GitHub</External></div>
+            <ContactForm />
+            <div className="mt-6 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={secondary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[0.9375rem]`}>GitHub</External></div>
           </div>
         </section>
       </main>
