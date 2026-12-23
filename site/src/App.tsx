@@ -48,6 +48,7 @@ const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-
 const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 py-2.5 font-strong text-[15px] font-semibold hover:border-accent hover:text-accent sm:px-5'
 const textLink = 'inline-flex min-h-11 items-center gap-2 rounded-sm font-medium transition-colors hover:text-accent hover:underline underline-offset-4'
 const label = 'font-code text-xs leading-relaxed tracking-[.1em] text-accent'
+const subheading = 'font-code text-sm leading-relaxed tracking-[.1em] text-accent'
 
 function Arrow({ children = '↗' }: { children?: ReactNode }) {
   return <span aria-hidden="true" className="font-symbol">{children}</span>
@@ -289,17 +290,17 @@ export default function App() {
             <div className="min-w-0 space-y-8">
               <p className="text-[18px] leading-relaxed text-muted">My professional QA experience includes payment products. I also build web apps, team tools, and mobile experiences. Working on both sides helps me ask better questions as a tester and make software easier to test as a developer.</p>
               <div data-reveal>
-                <h3 className={label}>CREDENTIALS</h3>
+                <h3 className={subheading}>CREDENTIALS</h3>
                 <ul className="mt-2">{credentials.map(([title, issuer, link]) => <li key={title} className="flex items-center justify-between gap-3 border-b border-line py-3">
-                  <div><p className="font-medium-face text-[15px] font-medium">{title}</p><p className="mt-0.5 text-sm text-muted">{issuer}</p></div>
+                  <div><p className="font-medium-face text-base font-medium sm:text-[17px]">{title}</p><p className="mt-0.5 text-sm text-muted">{issuer}</p></div>
                   {link && <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${title}`} className={`${textLink} shrink-0 font-strong text-sm font-semibold text-accent`}>Verify <Arrow /></a>}
                 </li>)}</ul>
               </div>
               <div data-reveal>
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className={label}>LINKEDIN LEARNING</h3><select aria-label="Filter courses by year" value={year} onChange={event => setYear(event.target.value)} className="min-h-11 cursor-pointer rounded-md border border-line bg-canvas px-2.5 text-sm text-ink"><option value="all">All years</option>{[...new Set(courses.map(course => course[1]))].map(item => <option key={item}>{item}</option>)}</select></div>
-                <ul aria-live="polite" className="space-y-2">{courses.filter(course => year === 'all' || course[1] === year).map(([title, date]) => <li key={title} className="flex items-start justify-between gap-4 text-sm"><span>{title}</span><span className="font-code text-xs text-muted">{date}</span></li>)}</ul>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className={subheading}>LINKEDIN LEARNING</h3><select aria-label="Filter courses by year" value={year} onChange={event => setYear(event.target.value)} className="min-h-11 cursor-pointer rounded-md border border-line bg-canvas px-2.5 text-sm text-ink"><option value="all">All years</option>{[...new Set(courses.map(course => course[1]))].map(item => <option key={item}>{item}</option>)}</select></div>
+                <ul aria-live="polite" className="space-y-3">{courses.filter(course => year === 'all' || course[1] === year).map(([title, date]) => <li key={title} className="flex items-baseline justify-between gap-4 text-base leading-snug sm:text-[17px]"><span>{title}</span><span className="font-code text-sm text-muted">{date}</span></li>)}</ul>
               </div>
-              <div data-reveal className="space-y-3"><h3 className={label}>THE TOOLKIT</h3><Tags values={tools} /></div>
+              <div data-reveal className="space-y-3"><h3 className={subheading}>THE TOOLKIT</h3><Tags values={tools} /></div>
             </div>
           </div>
         </section>
