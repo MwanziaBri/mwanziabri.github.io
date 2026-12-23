@@ -250,7 +250,7 @@ export default function App() {
                 I <span className="text-accent">test</span> software.<br />I build tools.<br />And games.
               </h1>
               <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[18px]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web apps, testing tools and games.</p>
-              <div className="flex flex-wrap gap-3"><a href="#work" className={primary}>Explore my work <Arrow>↓</Arrow></a><External href={github} className={secondary}>GitHub</External></div>
+              <div className="flex flex-wrap gap-3"><a href="#work" className={`${primary} w-full sm:w-auto`}>Explore my work <Arrow>↓</Arrow></a><External href={linkedin} className={`${secondary} flex-1 sm:flex-none`}>LinkedIn</External><External href={github} className={`${secondary} flex-1 sm:flex-none`}>GitHub</External></div>
             </div>
             <div className="min-w-0 motion-safe:animate-[arrive_720ms_ease-out_both]"><Pipeline /></div>
           </div>
