@@ -178,20 +178,20 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="min-w-0 space-y-3">
         <p className={label}>{project.type}</p>
         <h3 className={`font-display font-bold leading-[1.12] ${caseStudy ? 'text-[1.5rem] md:text-[1.9375rem]' : 'text-[1.375rem] md:text-[1.4375rem]'}`}>{project.title}</h3>
-        {caseStudy && <p className="text-sm leading-relaxed text-muted"><strong className="font-strong font-semibold text-ink">My contribution:</strong> {caseStudy.contribution}</p>}
         <p className="text-sm leading-relaxed text-muted">{project.description}</p>
+        {caseStudy && <p className="text-sm leading-relaxed text-muted"><strong className="font-strong font-semibold text-ink">My contribution:</strong> {caseStudy.contribution}</p>}
         <Tags values={project.tags} />
+        {project.link && <External href={project.link} className={`${textLink} font-strong text-sm font-semibold text-accent`}>View the code</External>}
         {project.id === 'browser' && <details className="border-t border-line pt-1">
           <summary className="min-h-11 cursor-pointer rounded-sm py-3 text-sm text-accent hover:underline">Preview the simulated test run</summary>
           <TestRun />
         </details>}
-        {project.link && <External href={project.link} className={`${textLink} font-strong text-sm font-semibold text-accent`}>View the code</External>}
+      </div>
       {caseStudy && <div className="rounded-lg border border-line bg-signal p-5 sm:p-6">
         <p className={label}>RESULT</p>
         <p className="my-2 font-display text-[clamp(1.75rem,7vw,3rem)] font-bold leading-tight text-accent">{caseStudy.result}</p>
         <p className="max-w-[32ch] text-sm leading-relaxed text-ink">{caseStudy.context}</p>
       </div>}
-      </div>
     </article>
   )
 }
