@@ -1,6 +1,6 @@
 # Brian Mwanzia — portfolio
 
-My one-page portfolio: software development and QA work, credentials and contact links.
+My one-page portfolio: QA and software development work, credentials and contact links.
 
 Live at https://mwanziabri.github.io
 
