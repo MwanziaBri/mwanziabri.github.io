@@ -246,10 +246,10 @@ export default function App() {
           <div className={`${wrap} grid items-center gap-9 pb-14 pt-12 sm:pb-20 sm:pt-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[72px]`}>
             <div className="space-y-6 sm:space-y-7 motion-safe:animate-[arrive_600ms_ease-out_both]">
               <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="hidden h-px w-5 bg-accent sm:inline-block" />QA ENGINEER · SOFTWARE DEVELOPER · CLOUD</p>
-              <h1 id="intro-title" className="font-display text-[clamp(2rem,10.6vw,2.625rem)] font-bold leading-[1.06] tracking-[-.035em] sm:text-[clamp(2.625rem,5vw,4.25rem)]">
-                I <span className="text-accent">test</span> software.<br />I build tools.<br />And games.
+              <h1 id="intro-title" className="font-display text-[clamp(1.5rem,8.2vw,2.625rem)] font-bold leading-[1.08] tracking-[-.035em] sm:text-[3.25rem] lg:text-[clamp(2.5rem,4.2vw,3.75rem)]">
+                I <span className="text-accent">test</span> software.<br /><span className="whitespace-nowrap">I build tools and apps.</span>
               </h1>
-              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[18px]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web apps, testing tools and games.</p>
+              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[18px]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web and mobile apps, and testing tools.</p>
               <div className="flex flex-wrap gap-3"><a href="#work" className={`${primary} w-full sm:w-auto`}>Explore my work <Arrow>↓</Arrow></a><External href={linkedin} className={`${secondary} flex-1 sm:flex-none`}>LinkedIn</External><External href={github} className={`${secondary} flex-1 sm:flex-none`}>GitHub</External></div>
             </div>
             <div className="min-w-0 motion-safe:animate-[arrive_720ms_ease-out_both]"><Pipeline /></div>
