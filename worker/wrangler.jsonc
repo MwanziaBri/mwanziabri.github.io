@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": true,
+  "vars": { "CONTACT_FROM": "Portfolio <onboarding@resend.dev>" },
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "7301", "simple": { "limit": 3, "period": 60 } }],
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

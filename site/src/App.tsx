@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 const github = 'https://github.com/MwanziaBri'
 const linkedin = 'https://linkedin.com/in/brianmwanzia'
 const contactAlias = '678216gif@mozmail.com'
+const contactApi = 'https://portfolio-contact.brayolito05.workers.dev'
 const registry = 'https://scr.istqb.org/?name=mwanzia&number=&orderBy=relevancy&orderDirection=&dateStart=&dateEnd=&expiryStart=&expiryEnd=&certificationBody=&examProvider=&certificationLevel=&country='
 const nav = [['expertise', 'What I do'], ['work', 'Work'], ['about', 'About']] as const
 const steps = [
@@ -76,35 +77,49 @@ function Heading({ eyebrow, children, id }: { eyebrow: string; children: ReactNo
   return <div className="space-y-3"><p className={label}>{eyebrow}</p><h2 id={id} className="font-display text-[1.75rem] font-bold leading-[1.1] sm:text-[2.25rem]">{children}</h2></div>
 }
 
+type ContactStatus = 'idle' | 'sending' | 'sent' | 'failed' | 'limited'
+
 function ContactForm() {
-  const [draftRequested, setDraftRequested] = useState(false)
+  const [status, setStatus] = useState<ContactStatus>('idle')
+  const [draft, setDraft] = useState('')
   const field = 'mt-2 block min-h-11 w-full rounded-md border border-muted bg-canvas px-3 py-2.5 text-base text-ink focus-visible:outline-accent'
 
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  async function send(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get('name') ?? '').trim()
-    const email = String(data.get('email') ?? '').trim()
-    const message = String(data.get('message') ?? '').trim()
-    const body = `${message}\r\n\r\nFrom: ${name}${email ? `\r\nReply email: ${email}` : ''}`
-    setDraftRequested(true)
-    window.location.href = `mailto:${contactAlias}?subject=${encodeURIComponent('Portfolio inquiry')}&body=${encodeURIComponent(body)}`
+    if (status === 'sending') return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const value = (key: string) => String(data.get(key) ?? '').trim()
+    const payload = { name: value('name'), email: value('email'), message: value('message'), website: value('website') }
+    const body = `${payload.message}\r\n\r\nFrom: ${payload.name}\r\nReply email: ${payload.email}`
+    setDraft(`mailto:${contactAlias}?subject=${encodeURIComponent('Portfolio inquiry')}&body=${encodeURIComponent(body)}`)
+    setStatus('sending')
+    try {
+      const response = await fetch(contactApi, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      if (response.ok) form.reset()
+      setStatus(response.ok ? 'sent' : response.status === 429 ? 'limited' : 'failed')
+    } catch {
+      setStatus('failed')
+    }
   }
 
   return (
-    <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" onSubmit={openDraft} onInput={() => setDraftRequested(false)} className="min-w-0 space-y-5 rounded-xl border border-line bg-panel p-5 sm:p-6">
+    <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" onSubmit={send} onInput={() => { if (status !== 'sending') setStatus('idle') }} className="relative min-w-0 space-y-5 rounded-xl border border-line bg-panel p-5 sm:p-6">
       <div>
-        <h3 id="contact-form-title" className="font-display text-[22px] font-bold">Let’s work on a project</h3>
-        <p id="contact-form-help" className="mt-1 text-sm leading-relaxed text-muted">This opens a draft addressed to my email alias. Send it from your email app when you’re ready.</p>
+        <h3 id="contact-form-title" className="font-display text-[1.375rem] font-bold">Let’s work on a project</h3>
+        <p id="contact-form-help" className="mt-1 text-sm leading-relaxed text-muted">Your message comes straight to my inbox. I’ll reply to the email address you give.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="min-w-0 text-sm text-ink">Name<input className={field} name="name" autoComplete="name" required maxLength={100} /></label>
-        <label className="min-w-0 text-sm text-ink">Reply email <span className="text-muted">(optional)</span><input className={field} name="email" type="email" autoComplete="email" maxLength={254} /></label>
+        <label className="min-w-0 text-sm text-ink">Email<input className={field} name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       </div>
       <label className="block text-sm text-ink">Message<textarea className={`${field} resize-y`} name="message" required rows={4} maxLength={1000} /></label>
-      <button type="submit" className={`${primary} cursor-pointer`}>Open email draft <Arrow /></button>
+      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <button type="submit" aria-disabled={status === 'sending'} className={`${primary} cursor-pointer aria-disabled:cursor-wait`}>{status === 'sending' ? 'Sending…' : 'Send message'}</button>
       <div role="status" className="text-sm leading-relaxed text-muted">
-        {draftRequested && <>Nothing has been sent yet. If your email app didn’t open, write to <a className="break-all text-accent underline" href={`mailto:${contactAlias}`}>{contactAlias}</a> or contact me on LinkedIn.</>}
+        {status === 'sent' && <span className="text-accent">Thanks, your message is on its way to me.</span>}
+        {status === 'limited' && <>That’s a few messages in a row. Please wait a minute and try again.</>}
+        {status === 'failed' && <>Your message wasn’t sent. You can <a className="text-accent underline" href={draft}>open it as an email draft</a> or contact me on LinkedIn.</>}
       </div>
     </form>
   )
