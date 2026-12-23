@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@font-face {
+  font-family: 'Noto Sans Math';
+  src: url('./fonts/arrows.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-medium-face: 'Inter Variable', system-ui, sans-serif;
+  --font-strong: 'Inter Variable', system-ui, sans-serif;
+  --font-symbol: 'Noto Sans Math', system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-canvas: var(--base);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-signal: var(--signal);
+  --color-command-ink: var(--command-ink);
+  --color-command-surface: var(--command-surface);
+}
+
+@keyframes arrive {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes trace-signal {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  8%, 52% { opacity: .92; }
+  62%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --base: #0b1014;
+    --panel: #121a20;
+    --raised: #19242c;
+    --line: #2b3a43;
+    --ink: #edf5f1;
+    --muted: #a5b6bc;
+    --accent: #82e8be;
+    --on-accent: #0b241b;
+    --signal: #15392e;
+    --command-ink: #d5ffe9;
+    --command-surface: #071610;
+    --glow: #53d5a018;
+    --shadow: #000b;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+    --base: #f3f6f5;
+    --panel: #fff;
+    --raised: #e8efec;
+    --line: #cedbd5;
+    --ink: #142b25;
+    --muted: #50665f;
+    --accent: #09684d;
+    --on-accent: #fff;
+    --signal: #dcf2e7;
+    --command-ink: #061e13;
+    --command-surface: #e9f8ef;
+    --glow: #4ea68126;
+    --shadow: #22453545;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
