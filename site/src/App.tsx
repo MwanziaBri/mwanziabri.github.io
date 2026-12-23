@@ -245,7 +245,7 @@ export default function App() {
           </button>
           <div className={`${wrap} grid items-center gap-9 pb-14 pt-12 sm:pb-20 sm:pt-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[72px]`}>
             <div className="space-y-6 sm:space-y-7 motion-safe:animate-[arrive_600ms_ease-out_both]">
-              <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="inline-block h-px w-5 bg-accent" />QA &amp; SOFTWARE DEVELOPMENT</p>
+              <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="hidden h-px w-5 bg-accent sm:inline-block" />QA ENGINEER · SOFTWARE DEVELOPER · CLOUD</p>
               <h1 id="intro-title" className="font-display text-[clamp(2rem,10.6vw,2.625rem)] font-bold leading-[1.06] tracking-[-.035em] sm:text-[clamp(2.625rem,5vw,4.25rem)]">
                 I <span className="text-accent">test</span> software.<br />I build tools.<br />And games.
               </h1>
