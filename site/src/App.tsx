@@ -20,13 +20,22 @@ const expertise = [
 ] as const
 const filters = ['All projects', 'Development', 'QA & testing', 'Automation'] as const
 type Filter = typeof filters[number]
-type Project = { id: string; type: string; title: string; description: string; tags: string[]; categories: Filter[]; link?: string }
+type Project = { id: string; type: string; title: string; description: string; tags: string[]; categories: Filter[]; link?: string; caseStudy?: { result: string; context: string; contribution: string } }
 const projects: Project[] = [
-  { id: 'browser', type: 'FEATURED PROJECT · TEST AUTOMATION', title: 'Browser tests that run on every push', description: 'An automated browser test suite wired into CI, checking each change before it merges.', tags: ['Playwright', 'CI'], categories: ['QA & testing', 'Automation'], link: `${github}/playwright-ci` },
+  {
+    id: 'frameworks', type: 'FEATURED CASE STUDY · PESAPAL', title: 'Test frameworks for web and APIs',
+    description: 'Quarterly releases needed repeatable checks for web and API flows, with test cases and runs tracked in Xray.',
+    tags: ['Playwright', 'Postman', 'Xray'], categories: ['QA & testing', 'Automation'],
+    caseStudy: {
+      result: '60% → 80%',
+      context: 'Test coverage in one quarter after moving QA planning earlier in the development cycle.',
+      contribution: 'I built role-based API smoke tests in Postman and automated API and browser regression checks with Postman and Playwright.',
+    },
+  },
+  { id: 'browser', type: 'PUBLIC CODE SAMPLE · TEST AUTOMATION', title: 'Browser tests that run on every push', description: 'An automated browser test suite wired into CI, checking each change before it merges.', tags: ['Playwright', 'CI'], categories: ['QA & testing', 'Automation'], link: `${github}/playwright-ci` },
   { id: 'testhub', type: 'SIDE PROJECT · IN DEVELOPMENT', title: 'TestHub, test management inside Jira', description: 'A Jira app for test cases, plans, runs and defects, with requirement coverage. AI assistants can work with it directly through MCP.', tags: ['Atlassian Forge', 'Jira', 'MCP'], categories: ['Development', 'QA & testing'] },
   { id: 'jungle', type: 'CLIENT PROJECT · BUILT AND TESTED', title: 'Jungle Puzzle, an Android picture game', description: 'Picture puzzles of real places around the world, with coins, weekly leagues and a daily challenge. Now in closed testing on Google Play.', tags: ['Android', 'Kotlin', 'Laravel'], categories: ['Development', 'QA & testing'] },
   { id: 'pharmacy', type: 'SIDE PROJECT · BUILT AND TESTED', title: 'Pharmacy sales app with mobile money checkout', description: 'A pharmacy app that takes mobile money at the counter and records the sale once the payment is confirmed.', tags: ['Laravel', 'Livewire', 'Filament', 'Mobile money'], categories: ['Development'] },
-  { id: 'frameworks', type: 'PROFESSIONAL · BUILT AND IN USE', title: 'Test frameworks for web and APIs', description: 'A Playwright framework for browser regression and a Postman framework for API smoke and regression tests, with test cases and runs managed in Xray.', tags: ['Playwright', 'Postman', 'Xray'], categories: ['QA & testing', 'Automation'] },
 ]
 const credentials = [
   ['ISTQB Certified Tester, Foundation Level', 'ISTQB', registry],
@@ -83,9 +92,9 @@ function ContactForm() {
   }
 
   return (
-    <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" onSubmit={openDraft} onInput={() => setDraftRequested(false)} className="mt-7 max-w-2xl space-y-5 rounded-xl border border-line bg-panel p-5 sm:p-6">
+    <form aria-labelledby="contact-form-title" aria-describedby="contact-form-help" onSubmit={openDraft} onInput={() => setDraftRequested(false)} className="min-w-0 space-y-5 rounded-xl border border-line bg-panel p-5 sm:p-6">
       <div>
-        <h3 id="contact-form-title" className="font-display text-[22px] font-bold">Write me a message</h3>
+        <h3 id="contact-form-title" className="font-display text-[22px] font-bold">Let’s work on a project</h3>
         <p id="contact-form-help" className="mt-1 text-sm leading-relaxed text-muted">This opens a draft addressed to my email alias. Send it from your email app when you’re ready.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -95,7 +104,7 @@ function ContactForm() {
       <label className="block text-sm text-ink">Message<textarea className={`${field} resize-y`} name="message" required rows={4} maxLength={1000} /></label>
       <button type="submit" className={`${primary} cursor-pointer`}>Open email draft <Arrow /></button>
       <div role="status" className="text-sm leading-relaxed text-muted">
-        {draftRequested && <>Nothing has been sent yet. If your email app didn’t open, write to <a className="break-all text-accent underline" href={`mailto:${contactAlias}`}>{contactAlias}</a> or use LinkedIn below.</>}
+        {draftRequested && <>Nothing has been sent yet. If your email app didn’t open, write to <a className="break-all text-accent underline" href={`mailto:${contactAlias}`}>{contactAlias}</a> or contact me on LinkedIn.</>}
       </div>
     </form>
   )
@@ -163,16 +172,25 @@ function TestRun() {
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const featured = project.id === 'browser'
+  const caseStudy = project.caseStudy
   return (
-    <article className={`group relative grid items-center gap-6 rounded-xl border border-line bg-panel p-5 transition duration-300 hover:border-accent sm:p-6 ${featured ? 'sm:col-span-2 lg:grid-cols-[1.06fr_1fr] lg:gap-9' : 'content-start motion-safe:hover:-translate-y-1'}`}>
-      {featured && <TestRun />}
+    <article className={`group relative grid items-center gap-6 rounded-xl border border-line bg-panel p-5 transition duration-300 hover:border-accent sm:p-6 ${caseStudy ? 'sm:col-span-2 lg:grid-cols-[1.3fr_1fr] lg:gap-9' : 'content-start motion-safe:hover:-translate-y-1'}`}>
       <div className="min-w-0 space-y-3">
-        <p className={`${label} ${featured ? '' : 'text-muted'}`}>{project.type}</p>
-        <h3 className={`font-display font-bold leading-[1.12] ${featured ? 'text-[1.5rem] md:text-[1.9375rem]' : 'text-[1.375rem] md:text-[1.4375rem]'}`}>{project.title}</h3>
+        <p className={label}>{project.type}</p>
+        <h3 className={`font-display font-bold leading-[1.12] ${caseStudy ? 'text-[1.5rem] md:text-[1.9375rem]' : 'text-[1.375rem] md:text-[1.4375rem]'}`}>{project.title}</h3>
+        {caseStudy && <p className="text-sm leading-relaxed text-muted"><strong className="font-strong font-semibold text-ink">My contribution:</strong> {caseStudy.contribution}</p>}
         <p className="text-sm leading-relaxed text-muted">{project.description}</p>
         <Tags values={project.tags} />
+        {project.id === 'browser' && <details className="border-t border-line pt-1">
+          <summary className="min-h-11 cursor-pointer rounded-sm py-3 text-sm text-accent hover:underline">Preview the simulated test run</summary>
+          <TestRun />
+        </details>}
         {project.link && <External href={project.link} className={`${textLink} font-strong text-sm font-semibold text-accent`}>View the code</External>}
+      {caseStudy && <div className="rounded-lg border border-line bg-signal p-5 sm:p-6">
+        <p className={label}>RESULT</p>
+        <p className="my-2 font-display text-[clamp(1.75rem,7vw,3rem)] font-bold leading-tight text-accent">{caseStudy.result}</p>
+        <p className="max-w-[32ch] text-sm leading-relaxed text-ink">{caseStudy.context}</p>
+      </div>}
       </div>
     </article>
   )
@@ -281,11 +299,11 @@ export default function App() {
           </button>
           <div className={`${wrap} grid items-center gap-9 pb-14 pt-12 sm:pb-20 sm:pt-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[72px]`}>
             <div className="space-y-6 sm:space-y-7 motion-safe:animate-[arrive_600ms_ease-out_both]">
-              <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="hidden h-px w-5 bg-accent sm:inline-block" />QA ENGINEER · SOFTWARE DEVELOPER · CLOUD</p>
+              <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="hidden h-px w-5 shrink-0 bg-accent sm:inline-block" />QA ENGINEER · TEST AUTOMATION &amp; INTEGRATION SUPPORT</p>
               <h1 id="intro-title" className="font-display text-[clamp(1.5rem,8.2vw,2.625rem)] font-bold leading-[1.08] tracking-[-.035em] sm:text-[3.25rem] lg:text-[clamp(2rem,3.9vw,3.75rem)]">
                 I <span className="text-accent">test</span> software.<br /><span className="whitespace-nowrap">I build tools and apps.</span>
               </h1>
-              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[1.125rem]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web and mobile apps, and testing tools.</p>
+              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[1.125rem]">I’m a QA engineer with 3+ years of experience at Pesapal. I test critical web, mobile, and API flows, automate regression checks with Playwright and Postman, and help developers diagnose integration issues.</p>
               <div className="flex flex-wrap gap-3"><a href="#work" className={`${primary} w-full sm:w-auto`}>Explore my work <Arrow>↓</Arrow></a><External href={linkedin} className={`${secondary} flex-1 sm:flex-none`}>LinkedIn</External><External href={github} className={`${secondary} flex-1 sm:flex-none`}>GitHub</External></div>
             </div>
             <div className="min-w-0 motion-safe:animate-[arrive_720ms_ease-out_both]"><Pipeline /></div>
@@ -323,7 +341,10 @@ export default function App() {
               <p className={label}>03 / ABOUT</p><h2 id="about-title" className="font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.625rem]">A tester who<br />also ships.</h2>
             </div>
             <div className="min-w-0 space-y-8">
-              <p className="text-[1.125rem] leading-relaxed text-muted">My professional QA experience includes payment products. I also build web apps, team tools, and mobile experiences. Working on both sides helps me ask better questions as a tester and make software easier to test as a developer.</p>
+              <div className="space-y-3">
+                <p className="text-[1.125rem] leading-relaxed text-muted">I started in QA, testing payment products and supporting merchant integrations. I still lead with QA, and I’m growing my software development and cloud skills by building web apps and tools and learning Kubernetes and cloud-native fundamentals.</p>
+                <p className="text-[1.125rem] leading-relaxed text-muted">I use AI to draft test cases and surface risks, then check the suggestions against requirements and what the product actually does.</p>
+              </div>
               <div data-reveal>
                 <h3 className={subheading}>CREDENTIALS</h3>
                 <ul className="mt-2">{credentials.map(([title, issuer, link]) => <li key={title} className="flex items-center justify-between gap-3 border-b border-line py-3">
@@ -341,12 +362,31 @@ export default function App() {
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 bg-[radial-gradient(ellipse_at_100%_100%,var(--glow),transparent_60%)]">
-          <div className={`${wrap} ${pad}`} data-reveal>
-            <p className={label}>04 / LET’S TALK</p>
-            <h2 id="contact-title" className="mb-4 mt-3 font-display text-[1.875rem] font-bold leading-[1.1] tracking-[-.025em] sm:text-[3.125rem]">Building something new?<br className="hidden sm:block" /> Making something better?</h2>
-            <p className="text-[1.125rem] text-muted">Tell me what you’re working on and where you could use a developer or a tester.</p>
+          <div className={`${wrap} ${pad} grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12`} data-reveal>
+            <div className="min-w-0">
+              <p className={label}>04 / LET’S TALK</p>
+              <h2 id="contact-title" className="mb-4 mt-3 font-display text-[1.875rem] font-bold leading-[1.1] tracking-[-.025em] sm:text-[3.125rem]">Building something new?<br className="hidden sm:block" /> Making something better?</h2>
+              <p className="text-[1.125rem] leading-relaxed text-muted">I’d be glad to talk about QA and test automation roles, or projects that need help with testing and integrations.</p>
+              <div className="mt-5">
+                <h3 className={label}>A GOOD FIRST MESSAGE</h3>
+                <ul className="mt-2 divide-y divide-line border-y border-line">
+                  {[
+                    ['Hiring for QA?', 'Tell me about the team, the role, and what you need tested.'],
+                    ['Working on a project?', 'Tell me what you’re building, where you need help, and when you’d like to start.'],
+                  ].map(([title, description], index) => (
+                    <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-3">
+                      <span aria-hidden="true" className="mt-0.5 grid size-7 place-items-center rounded-md bg-signal font-code text-xs text-accent">0{index + 1}</span>
+                      <div>
+                        <p className="font-strong text-sm font-semibold">{title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">{description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={primary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[0.9375rem]`}>GitHub</External></div>
+            </div>
             <ContactForm />
-            <div className="mt-6 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={secondary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[0.9375rem]`}>GitHub</External></div>
           </div>
         </section>
       </main>
