@@ -25,7 +25,7 @@ const projects: Project[] = [
   { id: 'testhub', type: 'SIDE PROJECT · IN DEVELOPMENT', title: 'TestHub, test management inside Jira', description: 'A Jira app for test cases, plans, runs and defects, with requirement coverage. AI assistants can work with it directly through MCP.', tags: ['Atlassian Forge', 'Jira', 'MCP'], categories: ['Development', 'QA & testing'] },
   { id: 'jungle', type: 'CLIENT PROJECT · BUILT AND TESTED', title: 'Jungle Puzzle, an Android picture game', description: 'Picture puzzles of real places around the world, with coins, weekly leagues and a daily challenge. Now in closed testing on Google Play.', tags: ['Android', 'Kotlin', 'Laravel'], categories: ['Development', 'QA & testing'] },
   { id: 'pharmacy', type: 'SIDE PROJECT · BUILT AND TESTED', title: 'Pharmacy sales app with mobile money checkout', description: 'A pharmacy app that takes mobile money at the counter and records the sale once the payment is confirmed.', tags: ['Laravel', 'Livewire', 'Filament', 'Mobile money'], categories: ['Development'] },
-  { id: 'billing', type: 'PROFESSIONAL · TESTED', title: 'Bill payment APIs, tested end to end', description: 'Test plans, exploratory runs and audit reports covering the full payment lifecycle.', tags: ['API testing', 'Postman'], categories: ['QA & testing'] },
+  { id: 'frameworks', type: 'PROFESSIONAL · BUILT AND IN USE', title: 'Test frameworks for web and APIs', description: 'A Playwright framework for browser regression and a Postman framework for API smoke and regression tests, with test cases and runs managed in Xray.', tags: ['Playwright', 'Postman', 'Xray'], categories: ['QA & testing', 'Automation'] },
 ]
 const credentials = [
   ['ISTQB Certified Tester, Foundation Level', 'ISTQB', registry],
@@ -41,7 +41,7 @@ const courses = [
   ['Test Automation Foundations', '2024'],
   ['Programming Foundations: Beyond the Fundamentals', '2023'],
 ]
-const tools = ['PHP', 'Laravel', 'Livewire', 'Filament', 'MySQL', 'Postman', 'Playwright', 'Git', 'Jira']
+const tools = ['PHP', 'Laravel', 'Livewire', 'Filament', 'MySQL', 'Postman', 'Playwright', 'Git', 'Jira', 'Xray']
 const wrap = 'mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-20'
 const pad = 'py-14 sm:py-[76px]'
 const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 font-strong text-[15px] font-semibold text-on-accent transition motion-safe:hover:-translate-y-0.5 hover:shadow-[0_5px_22px_var(--glow)] sm:px-5'
