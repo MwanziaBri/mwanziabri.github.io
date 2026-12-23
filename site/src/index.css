@@ -11,6 +11,11 @@
 }
 
 @theme {
+  /* Fixed widths, so the layout doesn't shift with the browser's font size setting. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -50,6 +55,8 @@
 
 @layer base {
   html {
+    /* Never smaller than 16px, but still grows with a larger browser font setting. */
+    font-size: max(16px, 1em);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;

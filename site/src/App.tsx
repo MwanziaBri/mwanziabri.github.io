@@ -44,8 +44,8 @@ const courses = [
 const tools = ['PHP', 'Laravel', 'Livewire', 'Filament', 'MySQL', 'Postman', 'Playwright', 'Git', 'Jira', 'Xray']
 const wrap = 'mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-20'
 const pad = 'py-14 sm:py-[76px]'
-const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 font-strong text-[15px] font-semibold text-on-accent transition motion-safe:hover:-translate-y-0.5 hover:shadow-[0_5px_22px_var(--glow)] sm:px-5'
-const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 py-2.5 font-strong text-[15px] font-semibold hover:border-accent hover:text-accent sm:px-5'
+const primary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 font-strong text-[0.9375rem] font-semibold text-on-accent transition motion-safe:hover:-translate-y-0.5 hover:shadow-[0_5px_22px_var(--glow)] sm:px-5'
+const secondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-panel px-4 py-2.5 font-strong text-[0.9375rem] font-semibold hover:border-accent hover:text-accent sm:px-5'
 const textLink = 'inline-flex min-h-11 items-center gap-2 rounded-sm font-medium transition-colors hover:text-accent hover:underline underline-offset-4'
 const label = 'font-code text-xs leading-relaxed tracking-[.1em] text-accent'
 const subheading = 'font-code text-sm leading-relaxed tracking-[.1em] text-accent'
@@ -63,7 +63,7 @@ function Tags({ values }: { values: string[] }) {
 }
 
 function Heading({ eyebrow, children, id }: { eyebrow: string; children: ReactNode; id: string }) {
-  return <div className="space-y-3"><p className={label}>{eyebrow}</p><h2 id={id} className="font-display text-[28px] font-bold leading-[1.1] sm:text-[36px]">{children}</h2></div>
+  return <div className="space-y-3"><p className={label}>{eyebrow}</p><h2 id={id} className="font-display text-[1.75rem] font-bold leading-[1.1] sm:text-[2.25rem]">{children}</h2></div>
 }
 
 function Pipeline() {
@@ -86,9 +86,9 @@ function Pipeline() {
         <p id="pipeline-label" className="mt-3 font-code text-xs tracking-[.07em] text-muted">HOW A FEATURE LEAVES MY DESK</p>
         <ol aria-labelledby="pipeline-label" className="mt-3">
           {steps.map(([name, caption], i) => <li key={name} className="border-b border-line">
-            <button type="button" aria-pressed={activeStep === i} aria-controls="pipeline-status" onClick={() => setActiveStep(activeStep === i ? null : i)} className="group grid min-h-11 w-full cursor-pointer grid-cols-[1.3rem_4.65rem_minmax(0,1fr)_auto] items-center gap-1 rounded px-1.5 py-2 text-left transition-colors hover:bg-raised aria-pressed:bg-signal sm:grid-cols-[1.6rem_5.4rem_minmax(0,1fr)_auto] sm:gap-2">
+            <button type="button" aria-pressed={activeStep === i} aria-controls="pipeline-status" onClick={() => setActiveStep(activeStep === i ? null : i)} className="group grid min-h-11 w-full cursor-pointer grid-cols-[1.25rem_4.75rem_minmax(0,1fr)_auto] items-center gap-2 rounded px-1.5 py-2 text-left transition-colors hover:bg-raised aria-pressed:bg-signal sm:grid-cols-[1.5rem_5.5rem_minmax(0,1fr)_auto] sm:gap-3">
               <span className="font-code text-xs text-muted">{String(i + 1).padStart(2, '0')}</span>
-              <span className="font-strong text-[14px] font-semibold group-aria-pressed:text-accent">{name}</span>
+              <span className="font-strong text-[0.875rem] font-semibold group-aria-pressed:text-accent">{name}</span>
               <span className="font-code text-xs text-muted sm:text-sm">{caption}</span>
               <span aria-hidden="true" className="text-accent">{activeStep === i ? '−' : '+'}</span>
             </button>
@@ -115,7 +115,7 @@ function TestRun() {
   return (
     <div className="min-w-0 rounded-lg border border-line bg-raised p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 font-code text-xs text-muted"><span>PLAYWRIGHT / CI</span><span className="rounded border border-line bg-panel px-2 py-0.5 text-accent">SIMULATION</span></div>
-      <p className="mb-3 mt-2 font-display text-[22px] font-bold leading-tight">Browser regression</p>
+      <p className="mb-3 mt-2 font-display text-[1.375rem] font-bold leading-tight">Browser regression</p>
       <ol className="rounded-md border border-line bg-panel px-3">
         {demoChecks.map((check, i) => <li key={check} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line py-2.5 last:border-b-0"><span className="text-sm">{check}</span><span className={`font-code text-xs ${i < run ? 'text-accent' : 'text-muted'}`}>{i < run ? 'Passed' : i === run ? 'Running…' : 'Queued'}</span></li>)}
       </ol>
@@ -134,7 +134,7 @@ function ProjectCard({ project }: { project: Project }) {
       {featured && <TestRun />}
       <div className="min-w-0 space-y-3">
         <p className={`${label} ${featured ? '' : 'text-muted'}`}>{project.type}</p>
-        <h3 className={`font-display font-bold leading-[1.12] ${featured ? 'text-[24px] md:text-[31px]' : 'text-[22px] md:text-[23px]'}`}>{project.title}</h3>
+        <h3 className={`font-display font-bold leading-[1.12] ${featured ? 'text-[1.5rem] md:text-[1.9375rem]' : 'text-[1.375rem] md:text-[1.4375rem]'}`}>{project.title}</h3>
         <p className="text-sm leading-relaxed text-muted">{project.description}</p>
         <Tags values={project.tags} />
         {project.link && <External href={project.link} className={`${textLink} font-strong text-sm font-semibold text-accent`}>View the code</External>}
@@ -247,10 +247,10 @@ export default function App() {
           <div className={`${wrap} grid items-center gap-9 pb-14 pt-12 sm:pb-20 sm:pt-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[72px]`}>
             <div className="space-y-6 sm:space-y-7 motion-safe:animate-[arrive_600ms_ease-out_both]">
               <p className={`${label} flex items-center gap-2.5`}><span aria-hidden="true" className="hidden h-px w-5 bg-accent sm:inline-block" />QA ENGINEER · SOFTWARE DEVELOPER · CLOUD</p>
-              <h1 id="intro-title" className="font-display text-[clamp(1.5rem,8.2vw,2.625rem)] font-bold leading-[1.08] tracking-[-.035em] sm:text-[3.25rem] lg:text-[clamp(2.5rem,4.2vw,3.75rem)]">
+              <h1 id="intro-title" className="font-display text-[clamp(1.5rem,8.2vw,2.625rem)] font-bold leading-[1.08] tracking-[-.035em] sm:text-[3.25rem] lg:text-[clamp(2rem,3.9vw,3.75rem)]">
                 I <span className="text-accent">test</span> software.<br /><span className="whitespace-nowrap">I build tools and apps.</span>
               </h1>
-              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[18px]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web and mobile apps, and testing tools.</p>
+              <p className="max-w-[590px] text-base leading-[1.5] text-muted sm:text-[1.125rem]">I’m a QA engineer first: I test APIs, apps and user journeys, and automate the checks that help teams ship with confidence. Around that, I build web and mobile apps, and testing tools.</p>
               <div className="flex flex-wrap gap-3"><a href="#work" className={`${primary} w-full sm:w-auto`}>Explore my work <Arrow>↓</Arrow></a><External href={linkedin} className={`${secondary} flex-1 sm:flex-none`}>LinkedIn</External><External href={github} className={`${secondary} flex-1 sm:flex-none`}>GitHub</External></div>
             </div>
             <div className="min-w-0 motion-safe:animate-[arrive_720ms_ease-out_both]"><Pipeline /></div>
@@ -285,20 +285,20 @@ export default function App() {
         <section id="about" aria-labelledby="about-title" className="scroll-mt-28 border-y border-line bg-panel">
           <div className={`${wrap} ${pad} grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:gap-16`}>
             <div data-reveal className="space-y-3">
-              <p className={label}>03 / ABOUT</p><h2 id="about-title" className="font-display text-[32px] font-bold leading-[1.1] sm:text-[42px]">A tester who<br />also ships.</h2>
+              <p className={label}>03 / ABOUT</p><h2 id="about-title" className="font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.625rem]">A tester who<br />also ships.</h2>
             </div>
             <div className="min-w-0 space-y-8">
-              <p className="text-[18px] leading-relaxed text-muted">My professional QA experience includes payment products. I also build web apps, team tools, and mobile experiences. Working on both sides helps me ask better questions as a tester and make software easier to test as a developer.</p>
+              <p className="text-[1.125rem] leading-relaxed text-muted">My professional QA experience includes payment products. I also build web apps, team tools, and mobile experiences. Working on both sides helps me ask better questions as a tester and make software easier to test as a developer.</p>
               <div data-reveal>
                 <h3 className={subheading}>CREDENTIALS</h3>
                 <ul className="mt-2">{credentials.map(([title, issuer, link]) => <li key={title} className="flex items-center justify-between gap-3 border-b border-line py-3">
-                  <div><p className="font-medium-face text-base font-medium sm:text-[17px]">{title}</p><p className="mt-0.5 text-sm text-muted">{issuer}</p></div>
+                  <div><p className="font-medium-face text-base font-medium sm:text-[1.0625rem]">{title}</p><p className="mt-0.5 text-sm text-muted">{issuer}</p></div>
                   {link && <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${title}`} className={`${textLink} shrink-0 font-strong text-sm font-semibold text-accent`}>Verify <Arrow /></a>}
                 </li>)}</ul>
               </div>
               <div data-reveal>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className={subheading}>LINKEDIN LEARNING</h3><select aria-label="Filter courses by year" value={year} onChange={event => setYear(event.target.value)} className="min-h-11 cursor-pointer rounded-md border border-line bg-canvas px-2.5 text-sm text-ink"><option value="all">All years</option>{[...new Set(courses.map(course => course[1]))].map(item => <option key={item}>{item}</option>)}</select></div>
-                <ul aria-live="polite" className="space-y-3">{courses.filter(course => year === 'all' || course[1] === year).map(([title, date]) => <li key={title} className="flex items-baseline justify-between gap-4 text-base leading-snug sm:text-[17px]"><span>{title}</span><span className="font-code text-sm text-muted">{date}</span></li>)}</ul>
+                <ul aria-live="polite" className="space-y-3">{courses.filter(course => year === 'all' || course[1] === year).map(([title, date]) => <li key={title} className="flex items-baseline justify-between gap-4 text-base leading-snug sm:text-[1.0625rem]"><span>{title}</span><span className="font-code text-sm text-muted">{date}</span></li>)}</ul>
               </div>
               <div data-reveal className="space-y-3"><h3 className={subheading}>THE TOOLKIT</h3><Tags values={tools} /></div>
             </div>
@@ -308,9 +308,9 @@ export default function App() {
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28 bg-[radial-gradient(ellipse_at_100%_100%,var(--glow),transparent_60%)]">
           <div className={`${wrap} ${pad}`} data-reveal>
             <p className={label}>04 / LET’S TALK</p>
-            <h2 id="contact-title" className="mb-4 mt-3 font-display text-[30px] font-bold leading-[1.1] tracking-[-.025em] sm:text-[50px]">Building something new?<br className="hidden sm:block" /> Making something better?</h2>
-            <p className="text-[18px] text-muted">Tell me what you’re working on and where you could use a developer or a tester.</p>
-            <div className="mt-6 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={primary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[15px]`}>GitHub</External></div>
+            <h2 id="contact-title" className="mb-4 mt-3 font-display text-[1.875rem] font-bold leading-[1.1] tracking-[-.025em] sm:text-[3.125rem]">Building something new?<br className="hidden sm:block" /> Making something better?</h2>
+            <p className="text-[1.125rem] text-muted">Tell me what you’re working on and where you could use a developer or a tester.</p>
+            <div className="mt-6 flex flex-wrap gap-4 sm:gap-6"><External href={linkedin} className={primary}>Message me on LinkedIn</External><External href={github} className={`${textLink} px-1 font-medium-face text-[0.9375rem]`}>GitHub</External></div>
           </div>
         </section>
       </main>
